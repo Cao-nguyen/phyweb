@@ -1,0 +1,5 @@
+{
+  "name": "PhysQuiz Pro",
+  "description": "A real-time physics quiz application with live leaderboards, detailed explanations, and admin monitoring capabilities.",
+  "requestFramePermissions": []
+}
