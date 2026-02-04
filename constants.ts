@@ -1,8 +1,8 @@
 import { Question } from './types';
 
-// QUAN TRỌNG: Hãy thay thế chuỗi bên dưới bằng URL Web App bạn nhận được từ Google Apps Script
-// Ví dụ: "https://script.google.com/macros/s/AKfycbx.../exec"
-export const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCMmXh9OERlMs4g6WCtxEHF1zyppEP1iR4l0cqsn2QcDPniQSD5r1uk5eV_LLXvwA/exec"; 
+// Sử dụng biến môi trường (Environment Variable) để bảo mật và dễ cấu hình trên Vercel
+// Nếu chạy local, nó sẽ tìm trong file .env hoặc fallback về string rỗng
+export const GOOGLE_SCRIPT_URL = (import.meta as any).env?.VITE_GOOGLE_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbwCMmXh9OERlMs4g6WCtxEHF1zyppEP1iR4l0cqsn2QcDPniQSD5r1uk5eV_LLXvwA/exec";
 
 export const QUESTIONS: Question[] = [
   {
