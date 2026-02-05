@@ -7,6 +7,26 @@ export const sheetApi = {
       throw new Error("Vui lòng cấu hình GOOGLE_SCRIPT_URL trong constants.ts");
     }
 
+    // Bước 1: Kiểm tra xem user này đã tồn tại chưa để lấy lại ID cũ
+    // Điều này giúp tránh tạo user mới và cho phép cập nhật lại điểm (ghi đè)
+    try {
+      const allUsersResponse = await fetch(GOOGLE_SCRIPT_URL);
+      const allUsers: User[] = await allUsersResponse.json();
+      
+      const existingUser = allUsers.find(
+        u => u.name.trim().toLowerCase() === name.trim().toLowerCase() && 
+             u.className.trim().toLowerCase() === className.trim().toLowerCase()
+      );
+
+      if (existingUser) {
+        console.log("User already exists, resuming session:", existingUser.id);
+        return existingUser;
+      }
+    } catch (error) {
+      console.warn("Could not check existing users, proceeding to create new one.", error);
+    }
+
+    // Bước 2: Nếu chưa tồn tại, tạo mới như bình thường
     try {
       const response = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { QUESTIONS } from '../constants';
 import { MathRenderer } from './MathRenderer';
 
@@ -13,12 +13,22 @@ export const Quiz: React.FC<QuizProps> = ({ onSubmit, userName }) => {
   const [timeLeft, setTimeLeft] = useState(600); // 10 minutes
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Sử dụng Ref để lưu trữ state answers mới nhất
+  // Giúp truy cập được dữ liệu đúng bên trong hàm setInterval (closure)
+  const answersRef = useRef(answers);
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleSubmit();
+          // Hết giờ: Gọi nộp bài ngay lập tức với dữ liệu từ Ref
+          // Không gọi qua handleSubmit để tránh check isSubmitting (vì đây là bắt buộc)
+          onSubmit(answersRef.current);
           return 0;
         }
         return prev - 1;
